@@ -1,0 +1,34 @@
+document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let roll = document.getElementById("roll").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let course = document.getElementById("course").value;
+
+    let gender = "";
+    let genders = document.getElementsByName("gender");
+
+    for(let g of genders){
+        if(g.checked){
+            gender = g.value;
+        }
+    }
+
+    if(name==="" || roll==="" || email==="" || course==="" || gender===""){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let table = document.getElementById("studentList");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = roll;
+    row.insertCell(2).innerHTML = email;
+    row.insertCell(3).innerHTML = course;
+    row.insertCell(4).innerHTML = gender;
+
+    document.getElementById("studentForm").reset();
+});
